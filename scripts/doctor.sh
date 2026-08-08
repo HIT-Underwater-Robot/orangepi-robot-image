@@ -45,7 +45,12 @@ require_match "board model" "${model}" "Orange Pi 5 Plus|unavailable"
 require_match "architecture" "${architecture}" "aarch64|arm64"
 report "device compatible" "${compatible}"
 report "kernel" "$(uname -r)"
-report "operating system" "$(. /etc/os-release && printf '%s %s' "${NAME:-unknown}" "${VERSION_ID:-unknown}")"
+if [[ -r /etc/os-release ]]; then
+    operating_system=$(grep -m1 '^PRETTY_NAME=' /etc/os-release | cut -d= -f2- | tr -d '"')
+else
+    operating_system=unknown
+fi
+report "operating system" "${operating_system:-unknown}"
 report "root filesystem" "$(findmnt -n -o SOURCE,FSTYPE / 2>/dev/null || printf 'unavailable')"
 report "memory" "$(awk '/MemTotal/ {printf "%.1f GiB", $2 / 1024 / 1024}' /proc/meminfo)"
 
