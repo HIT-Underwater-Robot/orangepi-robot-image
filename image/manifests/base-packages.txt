@@ -1,0 +1,20 @@
+# One Ubuntu package name per line. Versions are locked during release builds.
+ca-certificates
+chrony
+curl
+ethtool
+git
+gstreamer1.0-tools
+i2c-tools
+jq
+libgstreamer1.0-dev
+libgstreamer-plugins-base1.0-dev
+libopencv-dev
+nvme-cli
+openssh-server
+python3-pip
+python3-venv
+rsync
+smartmontools
+udev
+v4l-utils

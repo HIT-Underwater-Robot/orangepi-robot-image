@@ -1,0 +1,61 @@
+schema_version: 1
+profile_id: orangepi-5-plus-rk3588-v1
+maturity: candidate
+validated: false
+
+hardware:
+  vendor: Orange Pi
+  model: Orange Pi 5 Plus
+  soc: Rockchip RK3588
+  architecture: arm64
+  memory_gib:
+    minimum_candidate: 8
+    recommended: 16
+  system_storage:
+    type: nvme
+    minimum_gib: 128
+  pixhawk_serial_owner: blueos
+
+host:
+  os:
+    family: ubuntu
+    release: "24.04"
+    codename: noble
+    image_source: pending
+    image_sha256: pending
+  kernel:
+    source: pending
+    version: pending
+    config_sha256: pending
+  ros:
+    distribution: jazzy
+    rmw: rmw_cyclonedds_cpp
+
+accelerators:
+  rknpu:
+    required_for_perception_image: true
+    kernel_driver: pending
+    runtime: pending
+  rga:
+    required_for_perception_image: true
+    kernel_driver: pending
+    userspace: pending
+  mpp:
+    required_for_perception_image: true
+    kernel_driver: pending
+    userspace: pending
+
+interfaces:
+  blueos_transport: mavlink_udp
+  camera_transport: v4l2
+  system_network: ethernet
+
+release_gates:
+  base_image_reproducible: false
+  blueos_mavlink_verified: false
+  nvme_power_loss_verified: false
+  camera_verified: false
+  rknn_verified: false
+  rga_verified: false
+  mpp_verified: false
+  thermal_soak_verified: false

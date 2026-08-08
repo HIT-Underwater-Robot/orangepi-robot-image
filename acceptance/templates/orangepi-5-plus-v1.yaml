@@ -1,0 +1,87 @@
+schema_version: 1
+template_id: orangepi-5-plus-v1
+overall_status: not_run
+
+test_run:
+  date_utc: pending
+  operator: pending
+  reviewer: pending
+  environment: pending
+  notes: ""
+
+hardware:
+  model: Orange Pi 5 Plus
+  board_revision: pending
+  soc: RK3588
+  memory_gib: pending
+  storage_model_redacted: pending
+  storage_capacity_gib: pending
+  power_supply: pending
+  cooling: pending
+
+artifacts:
+  source_image_name: pending
+  source_image_url: pending
+  source_image_sha256: pending
+  output_image_name: pending
+  output_image_sha256: pending
+  kernel_version: pending
+  device_tree_sha256: pending
+  ros_distribution: jazzy
+  mavros_commit: pending
+  rknn_version: pending
+  rga_version: pending
+  mpp_version: pending
+
+checks:
+  identity_and_architecture:
+    status: not_run
+    evidence: pending
+  cold_boot:
+    status: not_run
+    evidence: pending
+  repeated_reboot:
+    status: not_run
+    evidence: pending
+  nvme_health_and_write:
+    status: not_run
+    evidence: pending
+  power_loss_recovery:
+    status: not_run
+    evidence: pending
+  blueos_mavlink:
+    status: not_run
+    evidence: pending
+  blueos_survives_orangepi_disconnect:
+    status: not_run
+    evidence: pending
+  camera_enumeration:
+    status: not_run
+    evidence: pending
+  stereo_timestamping:
+    status: not_run
+    evidence: pending
+  mcap_record_and_replay:
+    status: not_run
+    evidence: pending
+  rknn_correctness:
+    status: not_run
+    evidence: pending
+  rga_correctness:
+    status: not_run
+    evidence: pending
+  mpp_correctness:
+    status: not_run
+    evidence: pending
+  thermal_soak:
+    status: not_run
+    evidence: pending
+  rollback:
+    status: not_run
+    evidence: pending
+
+review:
+  known_limitations: []
+  blockers: []
+  approved_profile_maturity: candidate
+  approval_notes: ""

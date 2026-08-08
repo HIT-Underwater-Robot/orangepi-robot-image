@@ -1,0 +1,88 @@
+schema_version: 1
+contract_id: hit-companion-v1
+
+conventions:
+  world: ENU
+  body: FLU
+  length_unit: m
+  angle_unit: rad
+  time_unit: s
+  require_header_stamp: true
+
+gateway:
+  pixhawk_serial_owner: blueos
+  orange_pi_transport: mavlink_udp
+  mavros_namespace: /mavros
+
+frames:
+  root: map
+  local: odom
+  body: base_link
+  imu: imu_link
+  camera_left: camera_left_link
+  camera_left_optical: camera_left_optical_frame
+  camera_right: camera_right_link
+  camera_right_optical: camera_right_optical_frame
+
+sensor_qos:
+  history: keep_last
+  depth: 5
+  reliability: best_effort
+  durability: volatile
+
+topics:
+  inputs:
+    - name: /mavros/state
+      type: mavros_msgs/msg/State
+      source: blueos_mavros
+    - name: /mavros/local_position/pose
+      type: geometry_msgs/msg/PoseStamped
+      source: blueos_mavros
+    - name: /sensors/camera/left/image_raw
+      type: sensor_msgs/msg/Image
+      source: camera_driver
+    - name: /sensors/camera/left/camera_info
+      type: sensor_msgs/msg/CameraInfo
+      source: camera_driver
+    - name: /sensors/camera/right/image_raw
+      type: sensor_msgs/msg/Image
+      source: camera_driver
+    - name: /sensors/camera/right/camera_info
+      type: sensor_msgs/msg/CameraInfo
+      source: camera_driver
+    - name: /sensors/imu/data
+      type: sensor_msgs/msg/Imu
+      source: imu_adapter
+  algorithm_outputs:
+    - name: /perception/detections
+      type: vision_msgs/msg/Detection2DArray
+      owner: detection
+    - name: /localization/visual_odometry
+      type: nav_msgs/msg/Odometry
+      owner: visual_odometry
+    - name: /localization/odometry
+      type: nav_msgs/msg/Odometry
+      owner: state_estimation
+    - name: /planning/path
+      type: nav_msgs/msg/Path
+      owner: planner
+    - name: /planning/trajectory
+      type: trajectory_msgs/msg/MultiDOFJointTrajectory
+      owner: trajectory_generator
+  protected_outputs:
+    - name: /mavros/setpoint_raw/local
+      type: mavros_msgs/msg/PositionTarget
+      owner: safety_control_adapter
+
+planned_interfaces:
+  - purpose: external_odometry_to_pixhawk
+    candidate_topic: /mavros/odometry/out
+    type: nav_msgs/msg/Odometry
+    status: unavailable_in_pinned_mavros
+    activation_gate: restore_and_validate_mavros_odometry_plugin
+
+forbidden_inputs:
+  - /sim/truth/*
+  - /rov/ground_truth/*
+  - sitl_tcp_5760
+  - gazebo_internal_transport

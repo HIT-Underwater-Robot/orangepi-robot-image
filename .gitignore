@@ -1,0 +1,51 @@
+# Build and image artifacts
+build/
+dist/
+out/
+*.img
+*.img.xz
+*.img.zst
+*.iso
+*.qcow2
+*.tar
+*.tar.gz
+*.zip
+
+# ROS 2 workspace artifacts
+ros2_ws/build/
+ros2_ws/install/
+ros2_ws/log/
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+.secrets/
+*.key
+*.pem
+*.p12
+*.pfx
+*.crt
+wg*.conf
+
+# Models, recordings and logs
+models/
+*.onnx
+*.rknn
+*.pt
+*.pth
+*.engine
+*.mcap
+*.bag
+*.db3
+*.tlog
+*.bin
+*.log
+
+# Editor and Python caches
+.vscode/
+.idea/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
