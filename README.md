@@ -63,8 +63,9 @@ BlueOS 是 Pixhawk 串口的唯一所有者。OrangePi 不绕过 BlueOS 直接�
 3. [镜像分层](docs/IMAGE_LAYERS.md)
 4. [软件接口契约](docs/INTERFACE_CONTRACT.md)
 5. [UWSIM 兼容约束](docs/UWSIM_COMPATIBILITY.md)
-6. [开发方法](docs/DEVELOPMENT.md)
-7. [路线图](docs/ROADMAP.md)
+6. [硬件验收手册](docs/HARDWARE_ACCEPTANCE.md)
+7. [开发方法](docs/DEVELOPMENT.md)
+8. [路线图](docs/ROADMAP.md)
 
 ## 当前可执行检查
 

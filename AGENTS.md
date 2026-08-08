@@ -62,4 +62,4 @@ shellcheck scripts/*.sh
 
 ## 当前下一步
 
-当前仓库仍是 `scaffold`。合理的下一项工作是固定一份可追溯的 Orange Pi 5 Plus Ubuntu 24.04 基础镜像、内核和 BSP 来源，记录 SHA-256，然后实现不会包含凭据的可重复 rootfs 配置流程。不要直接跳到复杂视觉或规划算法。
+当前仓库仍是 `scaffold`。合理的下一项工作是按 `docs/HARDWARE_ACCEPTANCE.md` 固定一份可追溯的 Orange Pi 5 Plus Ubuntu 24.04 基础镜像、内核和 BSP 来源，记录 SHA-256，然后实现不会包含凭据的可重复 rootfs 配置流程。不要直接跳到复杂视觉或规划算法。
